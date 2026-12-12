@@ -1,7 +1,21 @@
 ---
+import Marquee from "@/components/ui/marquee.astro";
 import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout title="index">
-    <h1>Hi</h1>
+    <main class="h-[90vh] w-full border-b border-b-white">
+        <Marquee speed="30s">
+            <span class="font-black text-7xl">Technology</span>
+            <span class="font-black text-7xl">minus</span>
+            <span class="font-black text-7xl">the</span>
+            <span class="font-black text-7xl">tedium</span>
+            <span class="mx-8" />
+            <span class="font-black text-7xl">Technology</span>
+            <span class="font-black text-7xl">minus</span>
+            <span class="font-black text-7xl">the</span>
+            <span class="font-black text-7xl">tedium</span>
+            <span class="mx-8" />
+        </Marquee>
+    </main>
 </Layout>

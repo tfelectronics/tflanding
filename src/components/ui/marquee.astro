@@ -1,0 +1,69 @@
+---
+interface Props {
+    speed?: string; // e.g., "20s"
+    pauseOnHover?: boolean;
+    reverse?: boolean;
+}
+
+const { speed = "25s", pauseOnHover = true, reverse = false } = Astro.props;
+---
+
+<div
+    class:list={["marquee", { "pause-on-hover": pauseOnHover }]}
+    style={`--speed: ${speed}; --direction: ${reverse ? "reverse" : "normal"};`}
+>
+    <div class="marquee-track">
+        <slot />
+    </div>
+    <!-- Duplicate track for a seamless infinite loop -->
+    <div class="marquee-track" aria-hidden="true">
+        <slot />
+    </div>
+</div>
+
+<style>
+    .marquee {
+        display: flex;
+        overflow: hidden;
+        user-select: none;
+        gap: -2rem; /* Must match .marquee-track gap */
+        mask-image: linear-gradient(
+            to right,
+            transparent,
+            black 10%,
+            black 90%,
+            transparent
+        );
+    }
+
+    .marquee-track {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.5rem;
+        min-width: 100%;
+        animation: scroll var(--speed) linear infinite;
+        animation-direction: var(--direction);
+    }
+
+    .pause-on-hover:hover .marquee-track {
+        animation-play-state: paused;
+    }
+
+    @keyframes scroll {
+        from {
+            transform: translateX(0);
+        }
+        to {
+            transform: translateX(calc(-100% - -2rem)); /* 100% + gap */
+        }
+    }
+
+    /* Accessibility: stop animation if user prefers reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+        .marquee-track {
+            animation-play-state: paused;
+        }
+    }
+</style>
