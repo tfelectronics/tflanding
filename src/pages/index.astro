@@ -1,21 +1,52 @@
 ---
 import Marquee from "@/components/ui/marquee.astro";
 import Layout from "../layouts/Layout.astro";
+import { Button } from "@/components/ui/button";
 ---
 
 <Layout title="index">
-    <main class="h-[90vh] w-full border-b border-b-white">
+    <main class="h-[95vh] w-full flex flex-col relative overflow-hidden">
+        <picture class="absolute z-0">
+            <source srcset="/tech.webp" type="image/webp" />
+            <img src="/tech.jpg" alt="Tech Repair" />
+        </picture>
+        <div class="h-[75vh] p-12 flex flex-col justify-center gap-12 z-10">
+            <h1 class="text-7xl font-black max-w-1/2">
+                We worry about the complex things, so you don't have to
+            </h1>
+            <Button
+                className="
+                w-fit
+              relative overflow-hidden
+              py-6 px-12
+              hover:border-primary
+              after:absolute after:left-0 after:top-0 after:h-full after:w-0
+              after:bg-primary after:z-0 after:transition-all after:duration-300
+              hover:after:w-full
+              hover:text-white
+              z-10
+              cursor-pointer
+              backdrop-blur-2xl
+            "
+                variant={"outline"}
+            >
+                <span class="relative z-10">Why choose us?</span>
+            </Button>
+        </div>
         <Marquee speed="30s">
-            <span class="font-black text-7xl">Technology</span>
-            <span class="font-black text-7xl">minus</span>
-            <span class="font-black text-7xl">the</span>
-            <span class="font-black text-7xl">tedium</span>
-            <span class="mx-8" />
-            <span class="font-black text-7xl">Technology</span>
-            <span class="font-black text-7xl">minus</span>
-            <span class="font-black text-7xl">the</span>
-            <span class="font-black text-7xl">tedium</span>
-            <span class="mx-8" />
+            <span class="font-black text-9xl">Technology</span>
+            <span class="font-black text-9xl">minus</span>
+            <span class="font-black text-9xl">the</span>
+            <span class="font-black text-9xl">tedium</span>
+            <span class="mx-12" />
+            <span class="font-black text-9xl">Technology</span>
+            <span class="font-black text-9xl">minus</span>
+            <span class="font-black text-9xl">the</span>
+            <span class="font-black text-9xl">tedium</span>
+            <span class="mx-12" />
         </Marquee>
+        <div class="flex-1 bg-linear-to-b from-transparent via-via-background to-background z-10 w-full">
+        </div>
     </main>
+    <section class="h-screen"></section>
 </Layout>
