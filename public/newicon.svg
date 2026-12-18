@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="a">
+      <stop offset=".5" style="stop-color:#3dd2ff;stop-opacity:1"/>
+      <stop offset=".5" style="stop-color:#eeaae0;stop-opacity:1"/>
+    </linearGradient>
+    <linearGradient xlink:href="#a" id="b" x1="65.8" x2="467.4" y1="258.7" y2="258.7" gradientUnits="userSpaceOnUse"/>
+  </defs>
+  <text xml:space="preserve" x="63.6" y="466.2" style="font-style:normal;font-variant:normal;font-weight:800;font-stretch:normal;font-size:32px;font-family:&quot;JetBrains Mono&quot;;-inkscape-font-specification:&quot;JetBrains Mono Ultra-Bold&quot;;font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;writing-mode:lr-tb;direction:ltr;fill:#000;stroke:none;stroke-width:10;stroke-dasharray:none;stroke-opacity:1;paint-order:markers stroke fill"><tspan x="63.6" y="466.2">electronics &amp; repair</tspan></text>
+  <path d="M306.4 144.5v67q1.6 6.2 1.8 12.6.2 8-1.8 15.7V260h50.9l6 .1c2.5.5 4 3.6 3 6A185 185 0 0 1 357 296a165 165 0 0 1-20.2 36.5l30.3 29.1v-74.4h68.5v-49.6h-68.5V194h74.2v-49.6zm-240.6.1v50.5h55.7V373h61.8v-5.7l-5.5-4.5a56 56 0 0 1-17.6-32.3c-2-12.5-.4-25.6 5.3-37a66 66 0 0 1 17.8-21.2V252a60 60 0 0 1-1.9-45.2l1.9-3.9v-7.7h5.2c5-6 11.6-11 18.9-14.2 10-4.4 20.8-6.1 31.6-6.5v-29.8z" style="font-weight:900;font-size:320px;font-family:&quot;Noto Rashi Hebrew&quot;;-inkscape-font-specification:&quot;Noto Rashi Hebrew, Heavy&quot;;fill:url(#b);fill-opacity:1;stroke-width:1.00067" transform="translate(2.4 -18)"/>
+  <path d="M244 180.3q27 0 42.5 12 15.7 12 15.7 33.3 0 16.5-9.6 28.5t-24.8 21.4l25.9 24.5q9.6-14.7 13.6-33.9H360q-4.3 19.5-12.8 37.4T328.9 333l41.6 40h-66l-12.7-13.4q-7.2 4.6-14.4 8.3-7 3.5-17 5.6t-26 2.1q-22 0-37.5-7.4t-23.5-20q-8-12.8-8-28 0-17.1 9-30.2 9.4-13.3 26.5-22.1-8-9.3-12.6-19.5t-4.5-23q0-19.6 15.2-32.4 15.5-12.8 45-12.8m-.7 33.3q-5.4 0-9.6 3.2-4 3.2-4 10.4 0 5.9 3.4 11 3.5 5 8 9.3 7.5-4.3 11.2-10.2 4-5.8 4-11.7 0-6.4-3.7-9-3.7-3-9.3-3M228.6 296q-5.6 4.3-8.3 9.3-2.4 5-2.4 11.2 0 8.3 5.9 13.6 5.9 5 15.5 5 7.4 0 13-1.8 5.6-2.1 8.6-4.5z" aria-label="&amp;" style="font-weight:900;font-size:266.667px;font-family:&quot;Noto Rashi Hebrew&quot;;-inkscape-font-specification:&quot;Noto Rashi Hebrew, Heavy&quot;;fill:#0d0d0d;fill-opacity:1;stroke-width:10;paint-order:markers stroke fill" transform="translate(2.4 -18)"/>
+</svg>
