@@ -4,11 +4,29 @@ import Layout from "../layouts/Layout.astro";
 import { Button } from "@/components/ui/button";
 import LinkButton from "@/components/ui/link-button.astro";
 import ContactForm from "@/components/main/contact-form.astro"
+
+const socials = [
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/p/TF-Electronics-61596967604578/",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" class="icon icon-tabler icons-tabler-filled icon-tabler-brand-facebook"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M18 2a1 1 0 0 1 .993 .883l.007 .117v4a1 1 0 0 1 -.883 .993l-.117 .007h-3v1h3a1 1 0 0 1 .991 1.131l-.02 .112l-1 4a1 1 0 0 1 -.858 .75l-.113 .007h-2v6a1 1 0 0 1 -.883 .993l-.117 .007h-4a1 1 0 0 1 -.993 -.883l-.007 -.117v-6h-2a1 1 0 0 1 -.993 -.883l-.007 -.117v-4a1 1 0 0 1 .883 -.993l.117 -.007h2v-1a6 6 0 0 1 5.775 -5.996l.225 -.004h3z" /></svg>`
+  },
+  {
+    name: "Instagram",
+    href: "https://www.instagram.com/tfelect/",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" class="icon icon-tabler icons-tabler-filled icon-tabler-brand-instagram"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M16 3a5 5 0 0 1 5 5v8a5 5 0 0 1 -5 5h-8a5 5 0 0 1 -5 -5v-8a5 5 0 0 1 5 -5zm-4 5a4 4 0 0 0 -3.995 3.8l-.005 .2a4 4 0 1 0 4 -4m4.5 -1.5a1 1 0 0 0 -.993 .883l-.007 .127a1 1 0 0 0 1.993 .117l.007 -.127a1 1 0 0 0 -1 -1" /></svg>`
+  },
+  {
+    name: "Email",
+    href: "mailto:social@tfelec.net",
+    svg: `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" class="icon icon-tabler icons-tabler-filled icon-tabler-mail-opened"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M14.872 14.287l6.522 6.52a2.996 2.996 0 0 1 -2.218 1.188l-.176 .005h-14a2.995 2.995 0 0 1 -2.394 -1.191l6.521 -6.522l2.318 1.545l.116 .066a1 1 0 0 0 .878 0l.116 -.066l2.317 -1.545z" /><path d="M2 9.535l5.429 3.62l-5.429 5.43z" /><path d="M22 9.535v9.05l-5.43 -5.43z" /><path d="M12.44 2.102l.115 .066l8.444 5.629l-8.999 6l-9 -6l8.445 -5.63a1 1 0 0 1 .994 -.065z" /></svg>`
+  }
+];
 ---
 
 <Layout title="T&F Electronics">
     <main
-        class="w-full flex flex-col relative overflow-hidden pt-12"
+        class="w-full min-h-[95vh] flex flex-col relative overflow-hidden pt-12"
         id="header"
     >
         <picture class="absolute inset-0 z-0">
@@ -19,7 +37,7 @@ import ContactForm from "@/components/main/contact-form.astro"
                 class="size-full object-cover"
             />
         </picture>
-        <div class=" md:flex-none p-6 sm:p-8 md:p-6 flex flex-col justify-center gap-8 md:gap-12 z-10">
+        <div class="flex-1 p-6 sm:p-8 md:p-6 flex flex-col justify-center gap-8 md:gap-12 z-10 ">
             <h1 class="text-4xl sm:text-5xl md:text-7xl font-black max-w-full md:max-w-1/2">
                 We worry about the complex things, so you don't have to
             </h1>
@@ -63,53 +81,19 @@ import ContactForm from "@/components/main/contact-form.astro"
         <h1 class="text-xl font-black text-primary">
             Find us in some other places.
         </h1>
-        <!-- !! possibiliy use map() to make this more flexible? -->
         <div class="flex gap-2 items-center justify-center">
-            <!-- Facebook Icon -->
-            <div class="size-18 bg-secondary rounded-full items-center justify-center flex">
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="32"
-                    height="32"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    class="icon icon-tabler icons-tabler-filled icon-tabler-brand-facebook"
-                >
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M18 2a1 1 0 0 1 .993 .883l.007 .117v4a1 1 0 0 1 -.883 .993l-.117 .007h-3v1h3a1 1 0 0 1 .991 1.131l-.02 .112l-1 4a1 1 0 0 1 -.858 .75l-.113 .007h-2v6a1 1 0 0 1 -.883 .993l-.117 .007h-4a1 1 0 0 1 -.993 -.883l-.007 -.117v-6h-2a1 1 0 0 1 -.993 -.883l-.007 -.117v-4a1 1 0 0 1 .883 -.993l.117 -.007h2v-1a6 6 0 0 1 5.775 -5.996l.225 -.004h3z" />
-                </svg>
-            </div>
-            <!-- Instagram Icon -->
-            <div class="size-18 bg-secondary rounded-full items-center justify-center flex">
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="32"
-                    height="32"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    class="icon icon-tabler icons-tabler-filled icon-tabler-brand-instagram"
-                >
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M16 3a5 5 0 0 1 5 5v8a5 5 0 0 1 -5 5h-8a5 5 0 0 1 -5 -5v-8a5 5 0 0 1 5 -5zm-4 5a4 4 0 0 0 -3.995 3.8l-.005 .2a4 4 0 1 0 4 -4m4.5 -1.5a1 1 0 0 0 -.993 .883l-.007 .127a1 1 0 0 0 1.993 .117l.007 -.127a1 1 0 0 0 -1 -1" />
-                </svg>
-            </div>
-            <!-- Email Icon -->
-            <div class="size-18 bg-secondary rounded-full items-center justify-center flex">
-                <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="32"
-                    height="32"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    class="icon icon-tabler icons-tabler-filled icon-tabler-mail-opened"
-                >
-                    <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                    <path d="M14.872 14.287l6.522 6.52a2.996 2.996 0 0 1 -2.218 1.188l-.176 .005h-14a2.995 2.995 0 0 1 -2.394 -1.191l6.521 -6.522l2.318 1.545l.116 .066a1 1 0 0 0 .878 0l.116 -.066l2.317 -1.545z" />
-                    <path d="M2 9.535l5.429 3.62l-5.429 5.43z" />
-                    <path d="M22 9.535v9.05l-5.43 -5.43z" />
-                    <path d="M12.44 2.102l.115 .066l8.444 5.629l-8.999 6l-9 -6l8.445 -5.63a1 1 0 0 1 .994 -.065z" />
-                </svg>
-            </div>
+          {socials.map((social) => (
+            <a
+              href={social.href}
+              class="size-18 bg-secondary rounded-full items-center justify-center flex"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={social.name}
+              title={social.name}
+              style="text-decoration: none;"
+              set:html={social.svg}
+            />
+          ))}
         </div>
     </section>
     <footer class="w-full bg-foreground text-background flex justify-between py-12 px-6">
