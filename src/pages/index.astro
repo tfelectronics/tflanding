@@ -2,11 +2,13 @@
 import Marquee from "@/components/ui/marquee.astro";
 import Layout from "../layouts/Layout.astro";
 import { Button } from "@/components/ui/button";
+import LinkButton from "@/components/ui/link-button.astro";
+import ContactForm from "@/components/main/contact-form.astro"
 ---
 
-<Layout title="index">
+<Layout title="T&F Electronics">
     <main
-        class="h-[95vh] w-full flex flex-col relative overflow-hidden"
+        class="w-full flex flex-col relative overflow-hidden pt-12"
         id="header"
     >
         <picture class="absolute inset-0 z-0">
@@ -17,44 +19,43 @@ import { Button } from "@/components/ui/button";
                 class="size-full object-cover"
             />
         </picture>
-        <div class="flex-1 md:flex-none h-5/6 p-6 sm:p-8 md:p-6 flex flex-col justify-center gap-8 md:gap-12 z-10">
+        <div class=" md:flex-none p-6 sm:p-8 md:p-6 flex flex-col justify-center gap-8 md:gap-12 z-10">
             <h1 class="text-4xl sm:text-5xl md:text-7xl font-black max-w-full md:max-w-1/2">
                 We worry about the complex things, so you don't have to
             </h1>
-            <a
-                href="#about"
-                class="md:w-fit
-              relative overflow-hidden
-              py-5 px-8 md:py-6 md:px-12
-              hover:border-primary
-              after:absolute after:left-0 after:top-0 after:h-full after:w-0
-              after:bg-primary after:z-0 after:transition-all after:duration-300
-              hover:after:w-full
-              hover:text-white
-              z-10
-              cursor-pointer
-              backdrop-blur-2xl"
-            >
-                <span class="relative z-10">Why choose us?</span>
-            </a>
+            <LinkButton href="#about">Why choose us?</LinkButton>
         </div>
         <!-- !TODO need to somehow not get this to repeat in the search results -->
         <Marquee speed="30s">
-            <span class="font-black text-5xl md:text-9xl">Technology</span>
-            <span class="font-black text-5xl md:text-9xl">minus</span>
-            <span class="font-black text-5xl md:text-9xl">the</span>
-            <span class="font-black text-5xl md:text-9xl">tedium</span>
+            <span class="font-black text-5xl md:text-7xl">Technology</span>
+            <span class="font-black text-5xl md:text-7xl">minus</span>
+            <span class="font-black text-5xl md:text-7xl">the</span>
+            <span class="font-black text-5xl md:text-7xl">tedium</span>
             <span class="mx-6 md:mx-12" />
-            <span class="font-black text-5xl md:text-9xl">Technology</span>
-            <span class="font-black text-5xl md:text-9xl">minus</span>
-            <span class="font-black text-5xl md:text-9xl">the</span>
-            <span class="font-black text-5xl md:text-9xl">tedium</span>
+            <span class="font-black text-5xl md:text-7xl">Technology</span>
+            <span class="font-black text-5xl md:text-7xl">minus</span>
+            <span class="font-black text-5xl md:text-7xl">the</span>
+            <span class="font-black text-5xl md:text-7xl">tedium</span>
             <span class="mx-6 md:mx-12" />
         </Marquee>
-        <div class="max-h-40 flex-1 bg-linear-to-b from-transparent via-background to-background z-10 w-full"></div>
     </main>
     <!-- About Section 3/4 of screen -->
-    <section class="h-[calc(100vh*3/4)]" id="about"></section>
+    <section class="flex flex-col md:flex-row gap-4 p-8 py-12" id="about">
+        <!-- Left side -->
+        <div class="bg-accent p-2 rounded-md border w-full">
+            <h1 class="text-xl font-bold">What do we work on?</h1>
+            <ul class="mt-2 ml-4">
+                <li>Desktop PCs</li>
+                <li>Laptops</li>
+                <li>Consoles</li>
+                <li>And more..</li>
+            </ul>
+            <p class="text-sm italic mt-2">We don't work on phones yet, however it is planned to in the future.</p>
+        </div>
+
+        <!-- right side -->
+        <ContactForm />
+    </section>
     <section
         class="w-full py-18 bg-chart-1 text-chart-1 flex flex-col items-center justify-center gap-12"
         id="bc"

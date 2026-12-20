@@ -1,0 +1,88 @@
+---
+---
+
+<div class="flex flex-col space-y-2 w-full">
+    <h1 class="text-xl font-bold">Get in Touch</h1>
+    <p>
+        Let us know how we can do better, or to learn what other services we
+        offer
+    </p>
+    <form class="flex flex-col space-y-2" id="contactForm" action="/api/feedback" method="POST">
+        <div>
+            <p>What should we call you?</p>
+            <input
+                type="text"
+                class="px-2 py-1 border bg-accent rounded w-full"
+                name="name"
+                required
+            />
+        </div>
+        <div>
+            <p>What's the best way to contact you?</p>
+            <input
+                type="email"
+                name="email"
+                id="email-input"
+                class="px-2 py-1 border bg-accent rounded w-full"
+                required
+            />
+        </div>
+        <div>
+            <p>Give us some feedback! (or just a question)</p>
+            <textarea
+                name="message"
+                class="px-2 py-3 border bg-accent rounded w-full"
+                required
+            ></textarea>
+        </div>
+
+        <button
+            id="submitBtn"
+            class="px-2 py-3 w-full rounded bg-accent border cursor-pointer disabled:opacity-50"
+            type="submit"
+        >
+            Submit
+        </button>
+
+        <p id="formStatus" class="text-sm font-medium hidden"></p>
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById("contactForm") as HTMLFormElement | null;
+    const statusEl = document.getElementById("formStatus");
+    const submitBtn = document.getElementById("submitBtn") as HTMLButtonElement | null;
+
+    form?.addEventListener("submit", async (e) => {
+        e.preventDefault(); // Stops the browser from navigating to /api/feedback
+
+        if (!statusEl || !submitBtn) return;
+
+        // Disable button while sending to prevent double-submits
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending...";
+        statusEl.classList.remove("hidden", "text-red-500", "text-green-600");
+
+        try {
+            const response = await fetch("/api/feedback", {
+                method: "POST",
+                body: new FormData(form), // Sends name, email, and message
+            });
+
+            if (response.ok) {
+                statusEl.textContent = "Thanks for reaching out! We'll get back to you soon.";
+                statusEl.classList.add("text-green-600");
+                form.reset();
+            } else {
+                statusEl.textContent = "Something went wrong. Please try again.";
+                statusEl.classList.add("text-red-500");
+            }
+        } catch (err) {
+            statusEl.textContent = "Network error. Please check your connection.";
+            statusEl.classList.add("text-red-500");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Submit";
+        }
+    });
+</script>

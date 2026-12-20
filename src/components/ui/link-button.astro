@@ -1,0 +1,22 @@
+---
+const { href } = Astro.props;
+---
+
+<a
+    href={href}
+    class="md:w-fit
+  relative overflow-hidden
+  py-5 px-8 md:py-6 md:px-12
+  hover:border-primary
+  after:absolute after:left-0 after:top-0 after:h-full after:w-0
+  after:bg-primary after:z-0 after:transition-all after:duration-300
+  hover:after:w-full
+  hover:text-white
+  z-10
+  cursor-pointer
+  backdrop-blur-2xl"
+>
+    <span class="relative z-10">
+        <slot />
+    </span>
+</a>
