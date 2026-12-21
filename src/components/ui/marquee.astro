@@ -26,7 +26,7 @@ const { speed = "25s", pauseOnHover = true, reverse = false } = Astro.props;
         display: flex;
         overflow: hidden;
         user-select: none;
-        gap: -2rem; /* Must match .marquee-track gap */
+        gap: 2rem; /* Must match .marquee-track gap */
         mask-image: linear-gradient(
             to right,
             transparent,
@@ -41,7 +41,7 @@ const { speed = "25s", pauseOnHover = true, reverse = false } = Astro.props;
         display: flex;
         align-items: center;
         justify-content: flex-start;
-        gap: 0.5rem;
+        gap: 2rem;
         min-width: 100%;
         animation: scroll var(--speed) linear infinite;
         animation-direction: var(--direction);
